@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --primary:#0d6efd;
+  --bg:#f8f9fa;
+  --text:#212529;
+  --light:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+header{
+  background:var(--primary);
+  color:var(--light);
+  padding:2rem 1rem;
+  text-align:center;
+}
+header h1{
+  font-size:2.2rem;
+  margin-bottom:.5rem;
+}
+header p{
+  font-size:1.1rem;
+}
+section{
+  max-width:960px;
+  margin:2rem auto;
+  padding:0 1rem;
+}
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;
+}
+.feature{
+  background:var(--light);
+  border-radius:8px;
+  padding:1.2rem;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+.feature h3{
+  color:var(--primary);
+  margin-bottom:.5rem;
+}
+.demo{
+  background:var(--light);
+  border-radius:8px;
+  padding:1.5rem;
+  margin-top:2rem;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+.demo textarea{
+  width:100%;
+  height:120px;
+  resize:none;
+  padding:.8rem;
+  border:1px solid #ccc;
+  border-radius:4px;
+  font-family:monospace;
+}
+.demo button{
+  background:var(--primary);
+  color:var(--light);
+  border:none;
+  padding:.6rem 1.2rem;
+  margin-top:.8rem;
+  border-radius:4px;
+  cursor:pointer;
+}
+.demo button:hover{
+  background:#0b5ed7;
+}
+.output{
+  margin-top:1rem;
+  padding:.8rem;
+  background:#e9ecef;
+  border-radius:4px;
+  min-height:60px;
+  white-space:pre-wrap;
+}
+footer{
+  text-align:center;
+  padding:1rem;
+  font-size:.9rem;
+  color:#6c757d;
+}
+@media (max-width:600px){
+  header h1{font-size:1.8rem;}
+}
+</style>
+<title>AI Agent Sandbox – Secure Local Environment for AI Testing</title>
+<meta name="description" content="AgentSandbox offers a local sandbox with pre‑configured containers, network isolation and persistent storage, letting AI developers safely test agents offline.">
+<meta property="og:title" content="AI Agent Sandbox – Secure Local Environment for AI Testing">
+<meta property="og:description" content="AgentSandbox offers a local sandbox with pre‑configured containers, network isolation and persistent storage, letting AI developers safely test agents offline.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Agent Sandbox – Secure Local Environment for AI Testing">
+<meta name="twitter:description" content="AgentSandbox offers a local sandbox with pre‑configured containers, network isolation and persistent storage, letting AI developers safely test agents offline.">
+<link rel="canonical" href="https://achahboune.github.io/agentsandbox/">
+<meta property="og:url" content="https://achahboune.github.io/agentsandbox/">
+</head>
+<body>
+<header>
+  <h1>AgentSandbox</h1>
+  <p>Run AI agents locally in secure, isolated containers with persistent storage.</p>
+</header>
+
+<section>
+  <h2>Why Choose AgentSandbox?</h2>
+  <div class="features">
+    <div class="feature">
+      <h3>Local AI Sandbox</h3>
+      <p>Develop and test agents offline without exposing them to the internet.</p>
+    </div>
+    <div class="feature">
+      <h3>Container Isolation</h3>
+      <p>Each agent runs in its own Docker‑based sandbox with network isolation.</p>
+    </div>
+    <div class="feature">
+      <h3>Persistent Storage</h3>
+      <p>Stateful data is kept safely between runs, enabling realistic simulations.</p>
+    </div>
+    <div class="feature">
+      <h3>Developer Friendly</h3>
+      <p>Simple CLI and UI make setup and lifecycle management a breeze.</p>
+    </div>
+  </div>
+
+  <div class="demo">
+    <h3>Live Demo: Simulate an Agent Response</h3>
+    <textarea id="prompt" placeholder="Enter a short prompt for your AI agent...">What is the capital of France?</textarea>
+    <button id="runBtn">Run Agent</button>
+    <div class="output" id="output"></div>
+  </div>
+</section>
+
+<footer>
+  © 2026 AgentSandbox – Secure AI Development Environment
+</footer>
+
+<script>
+document.getElementById('runBtn').addEventListener('click',function(){
+  const prompt = document.getElementById('prompt').value.trim();
+  const output = document.getElementById('output');
+  if(!prompt){
+    output.textContent = 'Please enter a prompt.';
+    return;
+  }
+  output.textContent = '🟢 Running agent...';
+  setTimeout(()=>{
+    // Simple deterministic mock response
+    let response;
+    if(/capital.*france/i.test(prompt)){
+      response = 'The capital of France is Paris.';
+    } else if(/hello/i.test(prompt)){
+      response = 'Hello! How can I assist you today?';
+    } else {
+      response = 'Agent processed the request. (This is a mock response.)';
+    }
+    output.textContent = response;
+  },1200);
+});
+</script>
+</body>
+</html>
